@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Page - Fiaz Community</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      padding: 100px 20px;
+      min-height: 160vh;
+    }.container {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #00ffd5;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #00ffd5;
+}
+
+label {
+  display: block;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+input[type="text"], select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  background: #334155;
+  color: #fff;
+}
+
+input[readonly] {
+  background: #1e293b;
+  color: #00ffd5;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.payment-info {
+  border: 2px solid #00ffd5;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 30px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #00ffd5;
+  color: #0f172a;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #02e3c1;
+  box-shadow: 0 0 10px #00ffd5;
+}
+
+.back-btn {
+  position: absolute;
+  top: -45px;
+  left: 0;
+  background: #00ffd5;
+  color: #0f172a;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.instructions {
+  border: 2px dashed #00ffd5;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 60px 0 30px 0;
+  background: #1e2a3b;
+}
+.instructions h3 {
+  margin-bottom: 10px;
+  color: #00ffd5;
+  text-align: center;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 10px #00ffd5;
+  position: relative;
+}
+
+.popup h3 {
+  color: #00ffd5;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.popup input, .popup select {
+  margin-top: 10px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.error, .success {
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.error { color: red; }
+.success { color: #00ffd5; }
+
+  </style>
+</head>
+<body>  <div class="container">
+    <a class="back-btn" href="index.html">⬅ Back</a><div class="instructions">
+  <h3>Instructions</h3>
+  <p>Pay <strong>1500</strong> to below account details.</p>
+  <p>Then submit your details using the form below.</p>
+  <p>Your payment will be verified in 5 to 15 minutes.</p>
+  <p>If not verified, please contact admin: <strong>FIAZ BHAEI</strong></p>
+</div>
+
+<h2>Payment To</h2>
+<div class="payment-info">
+  <label>Number</label>
+  <input type="text" value="03043049072" readonly>
+
+  <label>Account Holder</label>
+  <input type="text" value="Ali Muhammad" readonly>
+
+  <label>Account Type</label>
+  <input type="text" value="Jazzcash" readonly>
+</div>
+
+<h2>Submit Payment Details to Admin</h2>
+
+<label>Your Account</label>
+<input type="text" id="userAccount" placeholder="Enter your account" required>
+
+<label>Select Payment Method</label>
+<select id="paymentMethod" required>
+  <option value="">-- Select --</option>
+  <option>Jazzcash</option>
+  <option>Easypaisa</option>
+  <option>SadaPay</option>
+  <option>NayaPay</option>
+  <option>Bank Transfer</option>
+  <option>UPaisa</option>
+</select>
+
+<label>Enter TID</label>
+<input type="text" id="tidBox" placeholder="Enter TID" required>
+
+<button onclick="submitForm()">Submit Payment</button>
+<div class="success" id="successMsg"></div>
+<div class="error" id="errorMsg"></div>
+
+<button onclick="openPopup()">Check Verified Payment</button>
+
+  </div>  <div class="popup-overlay" id="popup">
+    <div class="popup">
+      <span class="close-btn" onclick="closePopup()">❌</span>
+      <h3>Enter Payment Details</h3><label>Payment Number</label>
+  <input type="text" id="popupNumber" placeholder="03XXXXXXXXX" required>
+
+  <label>Payment Method</label>
+  <select id="popupMethod" required>
+    <option value="">-- Select --</option>
+    <option>Jazzcash</option>
+    <option>Easypaisa</option>
+    <option>SadaPay</option>
+    <option>NayaPay</option>
+    <option>Bank Transfer</option>
+    <option>UPaisa</option>
+  </select>
+
+  <label>TID</label>
+  <input type="text" id="popupTid" placeholder="Enter TID" required>
+
+  <button onclick="verifyPayment()">Submit Verification</button>
+  <div class="error" id="popupError"></div>
+</div>
+
+  </div>  <script>
+    function submitForm() {
+      const account = document.getElementById("userAccount").value.trim();
+      const method = document.getElementById("paymentMethod").value;
+      const tid = document.getElementById("tidBox").value.trim();
+
+      if (!account || !method || !tid) {
+        document.getElementById("errorMsg").textContent = "All fields are required!";
+        document.getElementById("successMsg").textContent = "";
+        return;
+      }
+
+      document.getElementById("errorMsg").textContent = "";
+      document.getElementById("successMsg").textContent = "✅ Thanks for submitting! Your payment will be automatically verified in 5 to 15 minutes only.";
+    }
+
+    function openPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("popupError").textContent = "";
+    }
+
+    function verifyPayment() {
+      const number = document.getElementById("popupNumber").value.trim();
+      const method = document.getElementById("popupMethod").value;
+      const tid = document.getElementById("popupTid").value.trim();
+
+      if (!number || !method || !tid) {
+        document.getElementById("popupError").textContent = "Please fill in all required fields!";
+        return;
+      }
+
+      document.getElementById("popupError").textContent = "❌ Payment verification failed! Please contact admin.";
+    }
+  </script></body>
+</html>

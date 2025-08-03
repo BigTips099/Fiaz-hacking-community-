@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Fiaz Community</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background: #1e293b;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #00ffd5;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #00ffd5;
+    }
+
+    .login-container label {
+      display: block;
+      margin-bottom: 6px;
+      margin-top: 15px;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .login-container input:focus {
+      border: 2px solid #00ffd5;
+    }
+
+    .login-container button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      background: #00ffd5;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #0f172a;
+      transition: background 0.3s;
+    }
+
+    .login-container button:hover {
+      background: #02e3c1;
+    }
+
+.contact-btn {
+  margin-top: 8px;
+  display: inline-block;
+  padding: 12px 40px;
+  background-color: #00ffd5;
+  color: #0f172a;
+  border: 2px solid #00ffd5;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.contact-btn:hover {
+  background-color: transparent;
+  color: #00ffd5;
+  box-shadow: 0 0 8px #00ffd5;
+}
+    .back-button {
+      position: absolute;
+      top: -50px;
+      left: 0;
+      background: #00ffd5;
+      color: #0f172a;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .back-button:hover {
+      background: #02e3c1;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      border: 2px solid #00ffd5;
+      box-shadow: 0 0 20px #00ffd5;
+      display: none;
+      z-index: 9999;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .popup .close-btn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      font-size: 20px;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <a class="back-button" href="index.html">⬅ Back</a>
+    <h2>Fiaz Community</h2>
+
+    <form id="loginForm">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required />
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password"
+             pattern="(?=.*[A-Za-z]).{8,}" required
+             title="Password must be at least 8 characters and contain at least one letter." />
+
+      <button type="submit">Login</button>
+
+
+<a href="https://wa.me/923043049072" target="_blank" class="contact-btn">
+  Contact with Admin to Create Your Account
+</a>
+
+
+</a>    </form>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <span class="close-btn" onclick="closePopup()">❌</span>
+    <p>This account is not found. Please contact with admin.</p>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const popup = document.getElementById("popup");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      // Dummy check (you can later add real backend logic)
+      if (username && password.match(/(?=.*[A-Za-z]).{8,}/)) {
+        popup.style.display = "block";
+      }
+    });
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
